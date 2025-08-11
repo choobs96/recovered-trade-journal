@@ -1,0 +1,716 @@
+/* ===== UNIFIED DESIGN SYSTEM ===== */
+
+/* CSS Custom Properties for consistent spacing */
+:root {
+  --spacing-xs: 0.25rem;    /* 4px */
+  --spacing-sm: 0.5rem;     /* 8px */
+  --spacing-md: 1rem;       /* 16px */
+  --spacing-lg: 1.5rem;     /* 24px */
+  --spacing-xl: 2rem;       /* 32px */
+  --spacing-2xl: 3rem;      /* 48px */
+  --spacing-3xl: 4rem;      /* 64px */
+  
+  --border-radius-sm: 0.375rem;  /* 6px */
+  --border-radius-md: 0.5rem;    /* 8px */
+  --border-radius-lg: 0.75rem;   /* 12px */
+  --border-radius-xl: 1rem;      /* 16px */
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  
+  --max-width-sm: 640px;
+  --max-width-md: 768px;
+  --max-width-lg: 1024px;
+  --max-width-xl: 1280px;
+  --max-width-2xl: 1536px;
+}
+
+/* ===== LAYOUT SYSTEM ===== */
+
+.app-container {
+  max-width: var(--max-width-2xl);
+  margin: 0 auto;
+  padding: 0;
+  min-height: calc(100vh - 80px); /* Account for navbar height */
+}
+
+.main-content-wrapper {
+  padding: var(--spacing-xl);
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 50%, #dee2e6 100%);
+  min-height: 100%;
+}
+
+/* ===== COMPONENT SPACING SYSTEM ===== */
+
+/* Page Header - Consistent across all pages */
+.page-header {
+  margin-bottom: var(--spacing-2xl);
+  padding: var(--spacing-xl);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: var(--border-radius-xl);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-md);
+}
+
+.page-header h1 {
+  margin-bottom: var(--spacing-sm);
+  background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.page-header p {
+  margin-bottom: 0;
+  color: #6c757d;
+}
+
+/* Content Section - Consistent spacing */
+.content-section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.content-section:last-child {
+  margin-bottom: 0;
+}
+
+/* Card System - Unified styling */
+.content-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+}
+
+.content-card:last-child {
+  margin-bottom: 0;
+}
+
+/* Filter Section - Consistent with Table */
+.filter-section {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+}
+
+/* Stats Grid - Consistent layout */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.stats-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-lg);
+  height: 100%;
+}
+
+/* ===== RESPONSIVE BREAKPOINTS ===== */
+
+@media (max-width: 768px) {
+  .main-content-wrapper {
+    padding: var(--spacing-lg);
+  }
+  
+  .page-header {
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+  }
+  
+  .content-card,
+  .filter-section {
+    padding: var(--spacing-lg);
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content-wrapper {
+    padding: var(--spacing-md);
+  }
+  
+  .page-header {
+    padding: var(--spacing-md);
+  }
+  
+  .content-card,
+  .filter-section {
+    padding: var(--spacing-md);
+  }
+}
+
+/* ===== EXISTING STYLES (keeping for compatibility) ===== */
+
+.trading-list > li {
+  list-style: none;
+}
+
+.table {
+  padding: 1rem 1rem;
+}
+
+/* Navigation active state */
+.navbar-nav .nav-link.active {
+  color: #007bff !important;
+  font-weight: 600;
+  border-bottom: 2px solid #007bff;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #0056b3 !important;
+}
+
+/* Center the whole content */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* Dark overlay background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.overlay-login {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* Dark overlay background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Overlay Styles specific to LoginPage */
+.login-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Login Container Styles specific to LoginPage */
+.login-container {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Header Styles */
+.login-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.login-header h1 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #999;
+  font-weight: bold;
+}
+
+/* Form Styling */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Label Styling */
+.login-form label {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 5px;
+  font-weight: bold; /* Make labels bold */
+}
+
+/* Input Fields Styling */
+.login-form input {
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  outline: none;
+  transition: all 0.3s;
+  width: 100%; /* Make the input take full width */
+}
+
+/* Focus on input */
+.login-form input:focus {
+  border-color: #007bff;
+}
+
+.login-form button[type='submit'] {
+  background-color: #007bff;
+  color: #fff;
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.login-form button[type='submit']:hover {
+  background-color: #0056b3;
+}
+
+/* Error message styling */
+.login-error {
+  color: #ff4d4f;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Responsive Styles */
+@media (max-width: 480px) {
+  .login-container {
+    width: 90%;
+    padding: 20px;
+  }
+}
+
+/* Box container for trade details */
+.trade-container {
+  background: white;
+  opacity: 1;
+  padding: 20px 20px;
+  border-radius: 10px;
+  width: 400px; /* Adjust width */
+  height: 650px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  text-align: left; /* Right-aligns the text inside */
+  border: 2px solid #ddd; /* Light gray border */
+}
+
+.upload-container {
+  background: white;
+  opacity: 1;
+  padding: 20px 40px;
+  border-radius: 10px;
+  width: 800px; /* Adjust width */
+  height: 650px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  text-align: left; /* Right-aligns the text inside */
+  border: 2px solid #ddd; /* Light gray border */
+}
+
+/* Header section with title and X button */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+/* Close button styling */
+.close-btn {
+  border: none;
+  background: white;
+  color: gray;
+  padding: 5px 10px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.outcomeProfit {
+  color: green !important;
+  font-weight: 500;
+}
+
+.outcomeLost {
+  color: red !important;
+  font-weight: 500;
+}
+
+/* Center Form */
+.trade-form {
+  max-width: 500px;
+  margin: 40px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Form Fields */
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* Submit Button */
+.submit-btn {
+  background-color: #007bff;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.submit-btn:hover {
+  background-color: #0056b3;
+}
+
+.fc-daygrid-event {
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 100% !important;
+}
+.paginationDiv {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 15px;
+}
+
+.paginationButton {
+  display: flex;
+  align-items: center;
+  padding: 8px 15px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.paginationButton:disabled {
+  background-color: #d6d6d6;
+  cursor: not-allowed;
+}
+
+.paginationButton:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+select {
+  padding: 8px 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+select:hover {
+  border-color: #007bff;
+}
+
+select:focus {
+  border-color: #0056b3;
+  outline: none;
+}
+
+.toggle-link {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #666;
+  text-align: center;
+}
+
+.toggle-link button {
+  background: none;
+  border: none;
+  color: #007bff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.3s ease-in-out;
+  padding: 5px;
+}
+
+.toggle-link button:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+.toggle-link button:focus {
+  outline: none;
+}
+
+.journal-button {
+  background: linear-gradient(135deg, #4f46e5, #3b82f6);
+  color: white;
+  font-weight: bold;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease-in-out;
+}
+
+.journal-button:hover {
+  background: linear-gradient(135deg, #4338ca, #2563eb);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Trade Form Modal Styles */
+.trade-form-modal {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  max-width: 800px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.trade-form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #f0f0f0;
+  background: #fafafa;
+  border-radius: 12px 12px 0 0;
+}
+
+.trade-form-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #262626;
+}
+
+.trade-form-actions {
+  padding: 20px 24px;
+  border-top: 1px solid #f0f0f0;
+  background: #fafafa;
+  border-radius: 0 0 12px 12px;
+  text-align: right;
+}
+
+/* Form Sections */
+.form-sections {
+  padding: 24px;
+}
+
+.form-section {
+  margin-bottom: 32px;
+}
+
+.form-section h3 {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #262626;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 8px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.form-item-half {
+  flex: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .form-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .trade-form-modal {
+    width: 95%;
+    margin: 20px;
+  }
+}
+
+/* ===== TINYMCE EDITOR STYLING ===== */
+
+.tinymce-container {
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+}
+
+.tinymce-container .tox-tinymce {
+  border: none !important;
+  border-radius: var(--border-radius-lg) !important;
+}
+
+.tinymce-container .tox-toolbar {
+  background: #f8f9fa !important;
+  border-bottom: 1px solid #dee2e6 !important;
+}
+
+.tinymce-container .tox-toolbar__group {
+  padding: 4px !important;
+}
+
+.tinymce-container .tox-tbtn {
+  border-radius: var(--border-radius-sm) !important;
+  margin: 1px !important;
+}
+
+.tinymce-container .tox-tbtn:hover {
+  background: rgba(13, 110, 253, 0.1) !important;
+}
+
+.tinymce-container .tox-tbtn--enabled {
+  background: rgba(13, 110, 253, 0.2) !important;
+  color: #0d6efd !important;
+}
+
+.tinymce-container .tox-edit-area {
+  border: none !important;
+}
+
+.tinymce-container .tox-edit-area__iframe {
+  border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg) !important;
+}
+
+/* Custom trading buttons styling */
+.tinymce-container .tox-tbtn[aria-label="📊 Metrics"],
+.tinymce-container .tox-tbtn[aria-label="😤 Emotions"] {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%) !important;
+  color: white !important;
+  border: none !important;
+  font-weight: bold !important;
+}
+
+.tinymce-container .tox-tbtn[aria-label="📊 Metrics"]:hover,
+.tinymce-container .tox-tbtn[aria-label="😤 Emotions"]:hover {
+  background: linear-gradient(135deg, #218838 0%, #1ea085 100%) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3) !important;
+}
+
+/* Calendar Styling */
+.calendar-container {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.calendar-day-cell {
+  min-height: 80px;
+  padding: 4px;
+}
+
+.calendar-event {
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+  font-size: 0.85rem !important;
+  padding: 4px 6px !important;
+  margin: 1px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* FullCalendar custom styling */
+.fc-daygrid-day {
+  min-height: 80px !important;
+}
+
+.fc-daygrid-day-frame {
+  min-height: 80px !important;
+}
+
+.fc-daygrid-day-events {
+  min-height: 60px !important;
+}
+
+.fc-event {
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+  font-size: 0.85rem !important;
+  padding: 4px 6px !important;
+  margin: 1px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+.fc-event-main {
+  padding: 2px 4px !important;
+}
+
+.fc-daygrid-event-dot {
+  display: none !important;
+}
