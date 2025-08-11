@@ -100,6 +100,7 @@ function App() {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (event, session) => {
         console.log('🔍 Auth state change event:', event, session);
+        console.log('🔍 Current state before change - authenticated:', authenticated, 'user:', user);
         
         if (event === 'SIGNED_IN' && session) {
           console.log('✅ User signed in:', session.user.email);
@@ -122,11 +123,19 @@ function App() {
             console.error('❌ Error in profile creation:', error);
           }
         } else if (event === 'SIGNED_OUT') {
-          console.log('❌ User signed out');
+          console.log('❌ User signed out - clearing all state');
           setUser(null);
           setAuthenticated(false);
           setData(null);
           setAggData(null);
+          setToggleAdd(false);
+          setToggleManualTrade(false);
+          setToggleLogin(false);
+          setToggleJournals(false);
+          setShowManualTradeForm(false);
+          setSelectedDate(null);
+          setRefreshTrigger(0);
+          console.log('✅ All state cleared after sign out');
         }
       }
     );
@@ -175,13 +184,31 @@ function App() {
   // Handle logout
   const handleLogout = async () => {
     try {
-      await authService.signOut();
+      console.log('🔍 Starting logout process...');
+      
+      // Clear local state first
+      setData(null);
+      setAggData(null);
+      
+      // Sign out from Supabase (this will trigger the auth state change listener)
+      const { error } = await authService.signOut();
+      
+      if (error) {
+        console.error('❌ Error during Supabase signOut:', error);
+        // Even if Supabase fails, clear local state
+        setAuthenticated(false);
+        setUser(null);
+      } else {
+        console.log('✅ Supabase signOut successful, waiting for auth state change...');
+        // Don't manually set state here - let the auth listener handle it
+      }
+    } catch (error) {
+      console.error('❌ Error during logout:', error);
+      // Fallback: clear state even if there's an error
       setAuthenticated(false);
       setUser(null);
       setData(null);
       setAggData(null);
-    } catch (error) {
-      console.error('Error during logout:', error);
     }
   };
 
