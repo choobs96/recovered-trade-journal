@@ -7,6 +7,8 @@ import LoginPage from './components/LoginPage';
 import FileUpload from './components/FileUpload';
 import Journals from './components/Journals';
 import Insights from './components/Insights';
+// AIAnalysis temporarily disabled
+// import AIAnalysis from './components/AIAnalysis';
 import { authService, tradeService, analyticsService, profileService, dataResetService } from './services/supabaseService';
 import { supabase } from './supabase';
 

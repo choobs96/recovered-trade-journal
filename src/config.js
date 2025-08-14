@@ -6,6 +6,13 @@ const config = {
       anonKey: import.meta.env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im96ZWx2YmZkcmRqcGpvYWhvdGNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ4MzE1ODgsImV4cCI6MjA3MDQwNzU4OH0.xOry1g0UMvOXsUqoAxoPf-kXi9Myi7u5vTNgTCK676o'
     },
     
+    // Gemini AI Configuration
+    gemini: {
+      apiKey: import.meta.env.VITE_GEMINI_API_KEY || '',
+      model: import.meta.env.VITE_GEMINI_MODEL || 'gemini-1.5-flash',
+      baseUrl: 'https://generativelanguage.googleapis.com/v1beta/models'
+    },
+    
     // TinyMCE Configuration
     tinymce: {
       apiKey: import.meta.env.VITE_TINYMCE_API_KEY || 'fx3jbj41mlipnlw5qpjt0eiphun2b7w3nlsv385l35e1snu3',
@@ -28,6 +35,7 @@ const config = {
     features: {
       enableDebugMode: import.meta.env.VITE_DEBUG_MODE === 'true',
       enableAnalytics: import.meta.env.VITE_ENABLE_ANALYTICS === 'true',
+      enableGeminiAI: import.meta.env.VITE_ENABLE_GEMINI_AI === 'true',
     }
   };
   

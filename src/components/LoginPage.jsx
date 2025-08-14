@@ -10,6 +10,7 @@ const LoginPage = () => {
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -21,7 +22,18 @@ const LoginPage = () => {
       }
     };
     checkUser();
+    
+    // Restore remember me preference from localStorage
+    const savedRememberMe = localStorage.getItem('tradingJournal_rememberMe');
+    if (savedRememberMe === 'true') {
+      setRememberMe(true);
+    }
   }, [navigate]);
+
+  // Save remember me preference to localStorage when it changes
+  useEffect(() => {
+    localStorage.setItem('tradingJournal_rememberMe', rememberMe.toString());
+  }, [rememberMe]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -32,10 +44,14 @@ const LoginPage = () => {
     try {
       if (isLogin) {
         // Login
-        const { data, error } = await authService.signIn(email, password);
+        const { data, error } = await authService.signIn(email, password, rememberMe);
         if (error) throw error;
         
-        setMessage('Login successful! Redirecting...');
+        const successMessage = rememberMe 
+          ? 'Login successful! You will stay logged in for 30 days. Redirecting...'
+          : 'Login successful! Redirecting...';
+        
+        setMessage(successMessage);
         setTimeout(() => navigate('/'), 1000);
       } else {
         // Sign up
@@ -183,6 +199,72 @@ const LoginPage = () => {
                   </button>
                 </div>
               </div>
+
+              {/* Remember Me Checkbox - Only show for login */}
+              {isLogin && (
+                <div className="mb-4">
+                  <div className="d-flex align-items-center justify-content-between mb-2">
+                    <div className="form-check">
+                      <input
+                        className="form-check-input"
+                        type="checkbox"
+                        id="rememberMe"
+                        checked={rememberMe}
+                        onChange={(e) => setRememberMe(e.target.checked)}
+                        style={{
+                          cursor: 'pointer',
+                          transform: rememberMe ? 'scale(1.1)' : 'scale(1)',
+                          transition: 'all 0.2s ease'
+                        }}
+                      />
+                      <label 
+                        className="form-check-label fs-6" 
+                        htmlFor="rememberMe" 
+                        style={{
+                          cursor: 'pointer',
+                          color: rememberMe ? '#0d6efd' : '#6c757d',
+                          fontWeight: rememberMe ? '600' : '400',
+                          transition: 'all 0.2s ease'
+                        }}
+                      >
+                        <svg className="me-2" style={{width: '1rem', height: '1rem'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5.636 18.364a9 9 0 010-12.728m12.728 0a9 9 0 010 12.728m-9.9-2.25h.01m3.537 3.537a.75.75 0 001.06 0l3.182-3.182a.75.75 0 00-1.06-1.06l-1.971 1.97-1.971-1.97a.75.75 0 00-1.06 1.06l3.182 3.182z" />
+                        </svg>
+                        Remember me for 30 days
+                      </label>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn btn-link text-decoration-none p-0 text-muted fs-6"
+                      style={{color: '#6c757d'}}
+                      onClick={() => {
+                        // TODO: Implement forgot password functionality
+                        alert('Forgot password functionality coming soon!');
+                      }}
+                    >
+                      Forgot password?
+                    </button>
+                  </div>
+                  <div className="ms-4">
+                    <small className="text-muted">
+                      <svg className="me-1" style={{width: '0.875rem', height: '0.875rem'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      When enabled, you'll stay logged in even after closing your browser
+                    </small>
+                  </div>
+                  {rememberMe && (
+                    <div className="ms-4 mt-2">
+                      <small className="text-success">
+                        <svg className="me-1" style={{width: '0.875rem', height: '0.875rem'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Session will persist for 30 days
+                      </small>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Error Messages */}
               {error && (
